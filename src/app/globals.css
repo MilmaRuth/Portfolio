@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* espelho dos tokens para CSS puro */
+  --bg: #ffffff;
+  --canvas: #f7f5f2;
+  --cream: #f3ede5;
+  --sand: #d8c8b8;
+  --ink: #2e2a26;
+  --mocha: #7e6b5a;
+  --espresso: #3d2414;
+  --coffee: #5c3a1e;
+  --bronze: #8a6a3f;
+  --caramel: #a87c4f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--caramel);
+    color: #fff;
+  }
+
+  /* foco visível e consistente em toda a app */
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--caramel);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* "página" branca centrada sobre a moldura canvas — como no wireframe */
+  .page-surface {
+    @apply mx-auto w-full max-w-content bg-bg;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-content px-6 sm:px-10 lg:px-16;
+  }
+}
+
+/* respeitar utilizadores que reduzem movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
